@@ -1,0 +1,1262 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap"
+    rel="stylesheet">
+
+  <title>Chain App Dev - App Landing Page HTML5 Template</title>
+
+  <!-- Bootstrap core CSS -->
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+  <!--
+
+TemplateMo 570 Chain App Dev
+
+https://templatemo.com/tm-570-chain-app-dev
+
+-->
+
+  <!-- Additional CSS Files -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"
+    integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
+  <link rel="stylesheet" href="{% static 'assets/css/templatemo-chain-app-dev.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/animated.css' %}">
+  <link rel="stylesheet" href="{% static 'assets/css/owl.css' %}">
+
+</head>
+
+<body>
+
+  <!-- Messages -->
+  {% if messages %}
+  <div class="container mt-2">
+    <div class="row">
+      <div class="col-12">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ***** Preloader Start ***** -->
+  <div id="js-preloader" class="js-preloader">
+    <div class="preloader-inner">
+      <span class="dot"></span>
+      <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+  <!-- ***** Preloader End ***** -->
+
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky wow slideInDown" data-wow-duration="0.75s" data-wow-delay="0s">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav class="main-nav">
+            <!-- ***** Logo Start ***** -->
+            <a href="{% url 'index' %}" class="logo">
+              {% if siteheader.logo %}
+              <img src="{{ siteheader.logo_thumbnail.url }}" alt="Chain App Dev" class="site-logo">
+              {% else %}
+              <img src="{% static 'assets/images/logo.png' %}" alt="Chain App Dev" class="site-logo">
+              {% endif %}
+            </a>
+
+            <!-- ***** Logo End ***** -->
+            <!-- ***** Menu Start ***** -->
+            <ul class="nav">
+              {%if siteheader.texthtml1 %}
+              <li class="scroll-to-section"><a href="#top" class="active">{{siteheader.texthtml1}}</a></li>
+              {%else%}
+              <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>
+              {%endif%}
+
+              {%if siteheader.texthtml2 %}
+              <li class="scroll-to-section"><a href="#services">{{siteheader.texthtml2}}</a></li>
+              {%else%}
+              <li class="scroll-to-section"><a href="#services">Services</a></li>
+              {%endif%}
+
+              {%if siteheader.texthtml3 %}
+              <li class="scroll-to-section"><a href="#about">{{siteheader.texthtml3}}</a></li>
+              {%else%}
+              <li class="scroll-to-section"><a href="#about">About</a></li>
+              {%endif%}
+
+              {%if siteheader.texthtml4%}
+              <li class="scroll-to-section"><a href="#pricing">{{siteheader.texthtml4}}</a></li>
+              {%else%}
+              <li class="scroll-to-section"><a href="#pricing">Pricing</a></li>
+              {%endif%}
+
+              {%if siteheader.texthtml5 %}
+              <li class="scroll-to-section"><a href="#newsletter">{{siteheader.texthtml5}}</a></li>
+              {%else%}
+              <li class="scroll-to-section"><a href="#newsletter">Newsletter</a></li>
+              {%endif%}
+
+              {% if user.is_authenticated %}
+              <li class="nav-item">
+                <form id="logout-form" action="{% url 'logout' %}" method="post" style="display:none;">
+                  {% csrf_token %}
+                </form>
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                  Logout ({{ user.username }})
+                </a>
+              </li>
+              {% else %}
+              {%if siteheader.signuptext %}
+              <li>
+                <div class="gradient-button"><a id="modal_trigger" href="#modal"><i
+                      class="fa fa-sign-in-alt"></i>{{siteheader.signuptext}}</a></div>
+              </li>
+              {%else%}
+              <li>
+                <div class="gradient-button"><a id="modal_trigger" href="#modal"><i class="fa fa-sign-in-alt"></i> Sign
+                    In</a></div>
+              </li>
+              {%endif%}
+              {% endif %}
+            </ul>
+            <a class='menu-trigger'>
+              <span>Menu</span>
+            </a>
+            <!-- ***** Menu End ***** -->
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <div id="modal" class="popupContainer" style="display:none;">
+    <div class="popupHeader">
+      <span class="header_title">Account</span>
+      <span class="modal_close"><i class="fa fa-times"></i></span>
+    </div>
+
+    <section class="popupBody">
+      <!-- Social Login -->
+      <div class="social_login">
+        <div class="">
+          <a href="#" class="social_box fb">
+            <span class="icon"><i class="fab fa-facebook"></i></span>
+            <span class="icon_title">Connect with Facebook</span>
+
+          </a>
+
+          <a href="#" class="social_box google">
+            <span class="icon"><i class="fab fa-google-plus"></i></span>
+            <span class="icon_title">Connect with Google</span>
+          </a>
+        </div>
+
+        <div class="centeredText">
+          <span>Or use your Email address</span>
+        </div>
+
+        <div class="action_btns">
+          <div class="one_half"><a href="#" id="login_form" class="btn">Login</a></div>
+          <div class="one_half last"><a href="#" id="register_form" class="btn">Sign up</a></div>
+        </div>
+      </div>
+
+      <!-- Username & Password Login form -->
+      <!-- Username & Password Login form -->
+      <div class="user_login">
+        <form method="post" action="{% url 'login' %}">
+          {% csrf_token %}
+          {% if login_form %}
+          {% if login_form.non_field_errors %}
+          <div class="alert alert-danger">{{ login_form.non_field_errors }}</div>
+          {% endif %}
+          <label>Email / Username</label>
+          {% if login_form.username.errors %}
+          <div class="text-danger small">{{ login_form.username.errors }}</div>
+          {% endif %}
+          <input type="text" name="username" value="{{ login_form.data.username }}" required />
+          <br />
+
+          <label>Password</label>
+          {% if login_form.password.errors %}
+          <div class="text-danger small">{{ login_form.password.errors }}</div>
+          {% endif %}
+          <input type="password" name="password" required />
+          <br />
+          {% else %}
+          <label>Email / Username</label>
+          <input type="text" name="username" required />
+          <br />
+          <label>Password</label>
+          <input type="password" name="password" required />
+          <br />
+          {% endif %}
+
+          <input type="hidden" name="next" value="{{ request.path }}" />
+
+          <div class="checkbox">
+            <input id="remember" type="checkbox" name="remember" />
+            <label for="remember">Remember me on this computer</label>
+          </div>
+
+          <div class="action_btns">
+            <div class="one_half"><a href="#" class="btn back_btn"><i class="fa fa-angle-double-left"></i> Back</a>
+            </div>
+            <div class="one_half last"><button type="submit" class="btn btn_red">Login</button></div>
+          </div>
+        </form>
+
+        <a href="{% url 'password_reset' %}" class="forgot_password">Forgot password?</a>
+      </div>
+
+
+      <!-- Register Form -->
+      <div class="user_register">
+        <form method="post" action="{% url 'signup' %}">
+          {% csrf_token %}
+
+          {% if signup_form %}
+          {% if signup_form.errors %}
+            <div class="errorlist">
+              {% for field, errors in signup_form.errors.items %}
+                {% for error in errors %}
+                  <p style="color: red;">{{ error }}</p>
+                {% endfor %}
+              {% endfor %}
+            </div>
+          {% endif %}
+          
+          {% if signup_form.non_field_errors %}
+          <div class="alert alert-danger">{{ signup_form.non_field_errors }}</div>
+          {% endif %}
+
+          <label>Username</label>
+          {% if signup_form.username.errors %}
+          <div class="text-danger small">{{ signup_form.username.errors }}</div>
+          {% endif %}
+          <input type="text" name="username" value="{{ signup_form.data.username }}" required />
+          <br />
+
+          <label>Email Address</label>
+          {% if signup_form.email.errors %}
+          <div class="text-danger small">{{ signup_form.email.errors }}</div>
+          {% endif %}
+          <input type="email" name="email" value="{{ signup_form.data.email }}" required />
+          <br />
+
+          <label>Password</label>
+          {% if signup_form.password1.errors %}
+          <div class="text-danger small">{{ signup_form.password1.errors }}</div>
+          {% endif %}
+          <input type="password" name="password1" required />
+          <br />
+
+          <label>Confirm Password</label>
+          {% if signup_form.password2.errors %}
+          <div class="text-danger small">{{ signup_form.password2.errors }}</div>
+          {% endif %}
+          <input type="password" name="password2" required />
+          <br />
+          {% else %}
+          <label>Username</label>
+          <input type="text" name="username" required />
+          <br />
+
+          <label>Email Address</label>
+          <input type="email" name="email" required />
+          <br />
+
+          <label>Password</label>
+          <input type="password" name="password1" required />
+          <br />
+
+          <label>Confirm Password</label>
+          <input type="password" name="password2" required />
+          <br />
+          {% endif %}
+
+          <div class="checkbox">
+            <input id="send_updates" type="checkbox" name="send_updates" />
+            <label for="send_updates">Send me occasional email updates</label>
+          </div>
+
+          <div class="action_btns">
+            <div class="one_half"><a href="#" class="btn back_btn"><i class="fa fa-angle-double-left"></i> Back</a>
+            </div>
+            <div class="one_half last"><button type="submit" class="btn btn_red">Register</button></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div class="main-banner wow fadeIn" id="top" data-wow-duration="1s" data-wow-delay="0.5s">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="row">
+            <div class="col-lg-6 align-self-center">
+              <div class="left-content show-up header-text wow fadeInLeft" data-wow-duration="1s" data-wow-delay="1s">
+                <div class="row">
+                  <div class="col-lg-12">
+                    {%if mainbanner.Title %}
+                    <h2>{{mainbanner.Title}}</h2>
+                    {%else%}
+                    <h2>Get The Latest App From App Stores</h2>
+                    {%endif%}
+
+                    {%if mainbanner.ptext %}
+                    <p>{{mainbanner.ptext}}</p>
+                    {%else%}
+                    <p>Chain App Dev is an app landing page HTML5 template based on Bootstrap v5.1.3 CSS layout provided
+                      by TemplateMo, a great website to download free CSS templates.</p>
+                    {%endif%}
+                  </div>
+                  <div class="col-lg-12">
+                    <div class="white-button first-button scroll-to-section">
+                      {%if mainbanner.buttontext1 %}
+                      <a href="#contact">{{mainbanner.buttontext1}} <i class="fab fa-apple"></i></a>
+                      {%else%}
+                      <a href="#contact">Free Quote <i class="fab fa-apple"></i></a>
+                      {%endif%}
+                    </div>
+                    <div class="white-button scroll-to-section">
+                      {%if mainbanner.buttontext2 %}
+                      <a href="#contact">{{mainbanner.buttontext2}} <i class="fab fa-google-play"></i></a>
+                      {%else%}
+                      <a href="#contact">Free Quote <i class="fab fa-google-play"></i></a>
+                      {%endif%}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="right-image wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.5s">
+                {%if mainbanner.Image %}
+                <img src="{{mainbanner.Image.url}}" alt="">
+                {%else%}
+                <img src="{% static 'assets/images/slider-dec.png' %}" alt="">
+                {%endif%}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="services" class="services section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="section-heading  wow fadeInDown" data-wow-duration="1s" data-wow-delay="0.5s">
+            {%if services.Title and services.Titleblue %}
+            <h4>{{services.Title|safe}}<em>{{services.Titleblue}}</em></h4>
+            {%else%}
+            <h4>Amazing <em>Services &amp; Features</em> for you</h4>
+            {%endif%}
+            {%if services.lineimg %}
+            <img src="{{services.lineimg.url}}" alt="">
+            {%else%}
+            <img src="{% static 'assets/images/heading-line-dec.png' %}" alt="">
+            {%endif%}
+
+            <div class="custom-text">
+              {{ services.pcontent|safe }}
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3">
+          <div class="service-item first-service">
+            <div class="icon"></div>
+            {%if serviceblocks.h4text1%}
+            <h4>{{serviceblocks.h4text1}}</h4>
+            {%else%}
+            <h4>App Maintenance</h4>
+            {%endif%}
+
+            {%if serviceblocks.ptext1 %}
+            <p>{{serviceblocks.ptext1}}</p>
+            {%else%}
+            <p>You are not allowed to redistribute this template ZIP file on any other website.</p>
+            {%endif%}
+            <div class="text-button">
+              {%if serviceblocks.buttontext %}
+              <a href="#">{{serviceblocks.buttontext}}<i class="fa fa-arrow-right"></i></a>
+              {%else%}
+              <a href="#">Read More <i class="fa fa-arrow-right"></i></a>
+              {%endif%}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="service-item second-service">
+            <div class="icon"></div>
+            {% if serviceblocks.h4text2 %}
+            <h4>{{serviceblocks.h4text2}}</h4>
+            {%else%}
+            <h4>Rocket Speed of App</h4>
+            {%endif%}
+
+            {% if serviceblocks.ptext2 %}
+            <p>{{serviceblocks.ptext2}}</p>
+            {%else%}
+            <p>You are allowed to use the Chain App Dev HTML template. Feel free to modify or edit this layout.</p>
+            {%endif%}
+            <div class="text-button">
+              {%if serviceblocks.buttontext %}
+              <a href="#">{{serviceblocks.buttontext}}<i class="fa fa-arrow-right"></i></a>
+              {%else%}
+              <a href="#">Read More <i class="fa fa-arrow-right"></i></a>
+              {%endif%}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="service-item third-service">
+            <div class="icon"></div>
+            {%if serviceblocks.h4text3%}
+            <h4>{{serviceblocks.h4text3}}</h4>
+            {%else%}
+            <h4>Multi Workflow Idea</h4>
+            {%endif%}
+
+            {% if serviceblocks.ptext3 and serviceblocks.linktext3 and serviceblocks.linkurl3 %}
+            <p>
+              {{ serviceblocks.ptext3 }}
+              <a rel="nofollow" href="{{ serviceblocks.linkurl3 }}" target="_blank">{{ serviceblocks.linktext3 }}</a>.
+            </p>
+            {% else %}
+            <p>
+              If this template is beneficial for your work, please support us
+              <a rel="nofollow" href="https://paypal.me/templatemo" target="_blank">a little via PayPal</a>.
+              Thank you.
+            </p>
+            {% endif %}
+            <div class="text-button">
+              {%if serviceblocks.buttontext %}
+              <a href="#">{{serviceblocks.buttontext}}<i class="fa fa-arrow-right"></i></a>
+              {%else%}
+              <a href="#">Read More <i class="fa fa-arrow-right"></i></a>
+              {%endif%}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="service-item fourth-service">
+            <div class="icon"></div>
+            {% if serviceblocks.h4text4 %}
+            <h4>{{serviceblocks.h4text4}}</h4>
+            {%else%}
+            <h4>24/7 Help &amp; Support</h4>
+            {%endif%}
+
+            {% if serviceblocks.ptext4 %}
+            <p>{{serviceblocks.ptext4}}</p>
+            {%else%}
+            <p>Lorem ipsum dolor consectetur adipiscing elit sedder williamsburg photo booth quinoa and fashion axe.</p>
+            {%endif%}
+            <div class="text-button">
+              {%if serviceblocks.buttontext %}
+              <a href="#">{{serviceblocks.buttontext}}<i class="fa fa-arrow-right"></i></a>
+              {%else%}
+              <a href="#">Read More <i class="fa fa-arrow-right"></i></a>
+              {%endif%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="about" class="about-us section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 align-self-center">
+          <div class="section-heading">
+            {%if aboutsec.Title and aboutsec.Titleblue %}
+            <h4>{{aboutsec.Title|safe}}<em>{{aboutsec.Titleblue}}</em></h4>
+            {%else%}
+            <h4>About <em>What We Do</em> &amp; Who We Are</h4>
+            {%endif%}
+
+            {%if aboutsec.lineimg %}
+            <img src="{{aboutsec.lineimg.url}}" alt="">
+            {%else%}
+            <img src="{% static 'assets/images/heading-line-dec.png' %}" alt="">
+            {%endif%}
+
+            {%if aboutsec.pmaintext1 %}
+            <p>{{aboutsec.pmaintext1}}</p>
+            {%else%}
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eismod tempor incididunt ut labore et
+              dolore magna.</p>
+            {%endif%}
+          </div>
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="box-item">
+                {%if aboutsec.mainboxtext1 and aboutsec.pboxtext1 %}
+                <h4><a href="#">{{aboutsec.mainboxtext1}}</a></h4>
+                <p>{{aboutsec.pboxtext1}}</p>
+                {%else%}
+                <h4><a href="#">Maintance Problems</a></h4>
+                <p>Lorem Ipsum Text</p>
+                {%endif%}
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="box-item">
+                {%if aboutsec.mainboxtext2 and aboutsec.pboxtext2 %}
+                <h4><a href="#">{{aboutsec.mainboxtext2}}</a></h4>
+                <p>{{aboutsec.pboxtext2}}</p>
+                {%else%}
+                <h4><a href="#">24/7 Support &amp; Help</a></h4>
+                <p>Lorem Ipsum Text</p>
+                {%endif%}
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="box-item">
+                {%if aboutsec.mainboxtext3 and aboutsec.pboxtext3 %}
+                <h4><a href="#">{{aboutsec.mainboxtext3}}</a></h4>
+                <p>{{aboutsec.pboxtext3}}</p>
+                {%else%}
+                <h4><a href="#">Fixing Issues About</a></h4>
+                <p>Lorem Ipsum Text</p>
+                {%endif%}
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="box-item">
+                {%if aboutsec.mainboxtext4 and aboutsec.pboxtext4 %}
+                <h4><a href="#">{{aboutsec.mainboxtext4}}</a></h4>
+                <p>{{aboutsec.pboxtext4}}</p>
+                {%else%}
+                <h4><a href="#">Co. Development</a></h4>
+                <p>Lorem Ipsum Text</p>
+                {%endif%}
+              </div>
+            </div>
+            <div class="col-lg-12">
+              {%if aboutsec.pmaintext2 %}
+              <p>{{aboutsec.pmaintext2}}</p>
+              {%else%}
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eismod tempor idunte ut labore et
+                dolore adipiscing magna.</p>
+              {%endif%}
+              <div class="gradient-button">
+                {%if aboutsec.buttontext %}
+                <a href="#">{{aboutsec.buttontext}}</a>
+                {%else%}
+                <a href="#">Start 14-Day Free Trial</a>
+                {%endif%}
+              </div>
+              {%if aboutsec.spantext %}
+              <span>{{aboutsec.spantext}}</span>
+              {%else%}
+              <span>*No Credit Card Required</span>
+              {%endif%}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="right-image">
+            {%if aboutsec.Image %}
+            <img src="{{aboutsec.Image.url}}" alt="">
+            {%else%}
+            <img src="{% static 'assets/images/about-right-dec.png' %}" alt="">
+            {%endif%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="clients" class="the-clients">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="section-heading">
+            {%if clients_section.Title and clients_section.Titleblue %}
+            <h4>{{clients_section.Title|safe}}<em>{{clients_section.Titleblue}}</em></h4>
+            {%else%}
+            <h4>Check What <em>The Clients Say</em> About Our App Dev</h4>
+            {%endif%}
+
+            {%if clients_section.lineimg %}
+            <img src="{{clients_section.lineimg.url}}" alt="">
+            {%else%}
+            <img src="{% static 'assets/images/heading-line-dec.png' %}" alt="">
+            {%endif%}
+
+            {%if clients_section.pmaintext%}
+            <p>{{clients_section.pmaintext}}</p>
+            {%else%}
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eismod tempor incididunt ut labore et
+              dolore magna.</p>
+            {%endif%}
+          </div>
+
+          {# REVIEW FORM (visible to logged-in users) #}
+          <div class="row mb-4">
+            <div class="col-12">
+              {% if user.is_authenticated %}
+              <div class="card p-3">
+                <h5>Post a review</h5>
+                <form method="post" action="{% url 'add_review' %}" enctype="multipart/form-data" class="row g-2">
+                  {% csrf_token %}
+                  <div class="col-md-6">
+                    <label class="form-label">Rating (0.0 - 5.0)</label>
+                    <input name="rating" type="number" step="0.1" min="0" max="5" required class="form-control" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Category</label>
+                    <input name="category" type="text" class="form-control"
+                      placeholder="Category (e.g. Web Development)" />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Position / Company</label>
+                    <input name="position" type="text" class="form-control" />
+                  </div>
+                  <div class="col-md-12">
+                    <label class="form-label">Review text</label>
+                    <textarea name="text" rows="3" class="form-control" required></textarea>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Photo (optional)</label>
+                    <input type="file" name="photo" accept="image/*" class="form-control" />
+                  </div>
+                  <div class="col-md-6 d-flex align-items-end">
+                    <button type="submit" class="main-button">Post Review</button>
+                  </div>
+                </form>
+              </div>
+              {% else %}
+              <div class="alert alert-info">
+                <a href="{% url 'login' %}?next={% url 'index' %}">Log in</a> to post a review.
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+        </div>
+        <div class="col-lg-12">
+          <div class="naccs">
+            <div class="grid">
+              <div class="row">
+                <div class="col-lg-7 align-self-center">
+                  <div class="menu">
+                    {% for r in reviews %}
+                    <div class="{% if forloop.first %}first-thumb active{% elif forloop.last %}last-thumb{% endif %}">
+                      <div class="thumb">
+                        <div class="row">
+                          <div class="col-lg-4 col-sm-4 col-12">
+                            <h4>{{ r.name }}</h4>
+                            <span class="date">{{ r.date|date:"j F Y" }}</span>
+                          </div>
+                          <div class="col-lg-4 col-sm-4 d-none d-sm-block">
+                            <span class="category">{{ r.category }}</span>
+                          </div>
+                          <div class="col-lg-4 col-sm-4 col-12">
+                            <!-- numeric rating -->
+                            <span class="rating" style="color:#222; font-weight:600;">
+                              {{ r.rating|floatformat:1 }}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    {% empty %}
+                    <div>
+                      <div class="thumb">
+                        <div class="row">
+                          <div class="col-lg-12">
+                            <h4>No reviews yet</h4>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    {% endfor %}
+                  </div>
+                </div>
+                <div class="col-lg-5">
+                  <ul class="nacc">
+                    {% for r in reviews %}
+                    <li class="{% if forloop.first %}active{% endif %}">
+                      <div>
+                        <div class="thumb">
+                          <div class="row">
+                            <div class="col-lg-12">
+                              <div class="client-content">
+                                {%if clients_section.Commentimg %}
+                                <img src="{{clients_section.Commentimg.url}}" alt="">
+                                {%else%}
+                                <img src="{% static 'assets/images/quote.png' %}" alt="">
+                                {%endif%}
+                                <p>“{{ r.text }} ”</p>
+                              </div>
+                              <div class="down-content">
+                                {% if r.photo %}
+                                <img src="{{ r.photo.url }}" alt="{{ r.name }}">
+                                {% else %}
+                                <img src="{% static 'assets/images/client-image.jpg' %}" alt="{{ r.name }}">
+                                {% endif %}
+                                <div class="right-content">
+                                  <h4>{{ r.name }}</h4>
+                                  <span>{{ r.position }}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    {% empty %}
+                    <li class="active">
+                      <div>
+                        <div class="thumb">
+                          <div class="row">
+                            <div class="col-lg-12">
+                              <div class="client-content">
+                                {%if clients_section.Commentimg %}
+                                <img src="{{clients_section.Commentimg.url}}" alt="">
+                                {%else%}
+                                <img src="{% static 'assets/images/quote.png' %}" alt="">
+                                {%endif%}
+                                <p>No reviews yet.</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    {% endfor %}
+                  </ul>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pricing" class="pricing-tables">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="section-heading">
+            {%if prices_section.Title and prices_section.Titleblue %}
+            <h4>{{prices_section.Title|safe}}<em>{{prices_section.Titleblue}}</em></h4>
+            {%else%}
+            <h4>We Have The Best Pre-Order <em>Prices</em> You Can Get</h4>
+            {%endif%}
+
+            {%if prices_section.lineimg %}
+            <img src="{{prices_section.lineimg.url}}" alt="">
+            {%else%}
+            <img src="{% static 'assets/images/heading-line-dec.png' %}" alt="">
+            {%endif%}
+
+            {%if prices_section.pmaintext %}
+            <p>{{prices_section.pmaintext}}</p>
+            {%else%}
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eismod tempor incididunt ut labore et
+              dolore magna.</p>
+            {%endif%}
+
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="pricing-item-regular">
+            {%if prices_section.price1 %}
+            <span class="price">${{prices_section.price1}}</span>
+            {%else%}
+            <span class="price">$12</span>
+            {%endif%}
+
+            {%if prices_section.app_plan1 %}
+            <h4>{{prices_section.app_plan1}}</h4>
+            {%else%}
+            <h4>Standard Plan App</h4>
+            {%endif%}
+
+            <div class="icon">
+              {% if prices_section.Mainimg1 %}
+              <img src="{{prices_section.Mainimg1.url}}" alt="">
+              {%else%}
+              <img src="{% static 'assets/images/pricing-table-01.png' %}" alt="">
+              {%endif%}
+            </div>
+            <ul>
+              {%if prices_section.function1 %}
+              <li>{{prices_section.function1}}</li>
+              {%else%}
+              <li>Lorem Ipsum Dolores</li>
+              {%endif%}
+
+              {%if prices_section.storage_function1 %}
+              <li>{{prices_section.storage_function1}}</li>
+              {%else%}
+              <li>20 TB of Storage</li>
+              {%endif%}
+
+              {% if prices_section.function2 %}
+              <li class="non-function">{{prices_section.function2}}</li>
+              {%else%}
+              <li class="non-function">Life-time Support</li>
+              {%endif%}
+
+              {% if prices_section.function3 %}
+              <li class="non-function">{{prices_section.function3}}</li>
+              {%else%}
+              <li class="non-function">Premium Add-Ons</li>
+              {%endif%}
+
+              {% if prices_section.function4 %}
+              <li class="non-function">{{prices_section.function4}}</li>
+              {%else%}
+              <li class="non-function">Fastest Network</li>
+              {%endif%}
+
+              {% if prices_section.function5 %}
+              <li class="non-function">{{prices_section.function5}}</li>
+              {%else%}
+              <li class="non-function">More Options</li>
+              {%endif%}
+            </ul>
+            <div class="border-button">
+              {%if prices_section.buttontext %}
+              <a href="#">{{prices_section.buttontext}}</a>
+              {%else%}
+              <a href="#">Purchase This Plan Now</a>
+              {%endif%}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="pricing-item-pro">
+            {%if prices_section.price2 %}
+            <span class="price">${{prices_section.price2}}</span>
+            {%else%}
+            <span class="price">$25</span>
+            {%endif%}
+
+            {%if prices_section.app_plan2 %}
+            <h4>{{prices_section.app_plan2}}</h4>
+            {%else%}
+            <h4>Business Plan App</h4>
+            {%endif%}
+
+            <div class="icon">
+              {% if prices_section.Mainimg2 %}
+              <img src="{{prices_section.Mainimg2.url}}" alt="">
+              {%else%}
+              <img src="{% static 'assets/images/pricing-table-01.png' %}" alt="">
+              {%endif%}
+            </div>
+            <ul>
+              {%if prices_section.function1 %}
+              <li>{{prices_section.function1}}</li>
+              {%else%}
+              <li>Lorem Ipsum Dolores</li>
+              {%endif%}
+
+              {%if prices_section.storage_function2 %}
+              <li>{{prices_section.storage_function2}}</li>
+              {%else%}
+              <li>50 TB of Storage</li>
+              {%endif%}
+
+              {%if prices_section.function2 %}
+              <li>{{prices_section.function2}}</li>
+              {%else%}
+              <li>Life-time Support</li>
+              {%endif%}
+
+              {%if prices_section.function3 %}
+              <li>{{prices_section.function3}}</li>
+              {%else%}
+              <li>Premium Add-Ons</li>
+              {%endif%}
+
+              {% if prices_section.function4 %}
+              <li class="non-function">{{prices_section.function4}}</li>
+              {%else%}
+              <li class="non-function">Fastest Network</li>
+              {%endif%}
+
+              {% if prices_section.function5 %}
+              <li class="non-function">{{prices_section.function5}}</li>
+              {%else%}
+              <li class="non-function">More Options</li>
+              {%endif%}
+
+            </ul>
+            <div class="border-button">
+              {%if prices_section.buttontext %}
+              <a href="#">{{prices_section.buttontext}}</a>
+              {%else%}
+              <a href="#">Purchase This Plan Now</a>
+              {%endif%}
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="pricing-item-regular">
+            {%if prices_section.price3 %}
+            <span class="price">${{prices_section.price3}}</span>
+            {%else%}
+            <span class="price">$66</span>
+            {%endif%}
+
+            {%if prices_section.app_plan3 %}
+            <h4>{{prices_section.app_plan3}}</h4>
+            {%else%}
+            <h4>Business Plan App</h4>
+            {%endif%}
+            <div class="icon">
+              {% if prices_section.Mainimg3 %}
+              <img src="{{prices_section.Mainimg3.url}}" alt="">
+              {%else%}
+              <img src="{% static 'assets/images/pricing-table-01.png' %}" alt="">
+              {%endif%}
+            </div>
+            <ul>
+              {%if prices_section.function1 %}
+              <li>{{prices_section.function1}}</li>
+              {%else%}
+              <li>Lorem Ipsum Dolores</li>
+              {%endif%}
+
+              {%if prices_section.storage_function3 %}
+              <li>{{prices_section.storage_function3}}</li>
+              {%else%}
+              <li>120 TB of Storage</li>
+              {%endif%}
+
+              {%if prices_section.function2 %}
+              <li>{{prices_section.function2}}</li>
+              {%else%}
+              <li>Life-time Support</li>
+              {%endif%}
+
+              {%if prices_section.function3 %}
+              <li>{{prices_section.function3}}</li>
+              {%else%}
+              <li>Premium Add-Ons</li>
+              {%endif%}
+
+              {%if prices_section.function4 %}
+              <li>{{prices_section.function4}}</li>
+              {%else%}
+              <li>Fastest Network</li>
+              {%endif%}
+
+              {%if prices_section.function5 %}
+              <li>{{prices_section.function5}}</li>
+              {%else%}
+              <li>More Options</li>
+              {%endif%}
+            </ul>
+            <div class="border-button">
+              {%if prices_section.buttontext %}
+              <a href="#">{{prices_section.buttontext}}</a>
+              {%else%}
+              <a href="#">Purchase This Plan Now</a>
+              {%endif%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="newsletter">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="section-heading">
+            {%if footer.Title %}
+            <h4>{{footer.Title}}</h4>
+            {%else%}
+            <h4>Join our mailing list to receive the news &amp; latest trends</h4>
+            {%endif%}
+          </div>
+        </div>
+        <div class="col-lg-6 offset-lg-3">
+          <form id="subscribe-form" action="{% url 'subscribe' %}" method="post">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-lg-6 col-sm-6">
+                <fieldset>
+                  <!-- manual input so we don't require add_class filter -->
+                  <input type="email" name="email" class="email form-control" placeholder="Email Address..."
+                    autocomplete="on" required>
+                </fieldset>
+              </div>
+              <div class="col-lg-6 col-sm-6">
+                <fieldset>
+                  <button type="submit" class="main-button">Subscribe Now <i class="fa fa-angle-right"></i></button>
+                </fieldset>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="row">
+          <div class="col-lg-3">
+            <div class="footer-widget">
+              {%if footer.Secondarytitle1 %}
+              <h4>{{footer.Secondarytitle1}}</h4>
+              {%else%}
+              <h4>Contact Us</h4>
+              {%endif%}
+
+              {%if footer.address %}
+              <p>{{footer.address}}</p>
+              {%else%}
+              <p>Rio de Janeiro - RJ, 22795-008, Brazil</p>
+              {%endif%}
+
+              {%if footer.phone %}
+              <p><a href="tel:{{ footer.phone }}">{{footer.phone}}</a></p>
+              {%else%}
+              <p><a href="#">010-020-0340</a></p>
+              {%endif%}
+
+              {%if footer.email %}
+              <p><a href="mailto:{{ footer.email }}">{{footer.email}}</a></p>
+              {%else%}
+              <p><a href="#">info@company.co</a></p>
+              {%endif%}
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="footer-widget">
+              {%if footer.Secondarytitle2 %}
+              <h4>{{footer.Secondarytitle2}}</h4>
+              {%else%}
+              <h4>About us</h4>
+              {%endif%}
+              <ul>
+                {%if footer.text1 %}
+                <li><a href="#">{{footer.text1}}</a></li>
+                {%else%}
+                <li><a href="#">Home</a></li>
+                {%endif%}
+
+                {%if footer.text2 %}
+                <li><a href="#">{{footer.text2}}</a></li>
+                {%else%}
+                <li><a href="#">Services</a></li>
+                {%endif%}
+
+                {%if footer.text3 %}
+                <li><a href="#">{{footer.text3}}</a></li>
+                {%else%}
+                <li><a href="#">About</a></li>
+                {%endif%}
+
+                {%if footer.text4 %}
+                <li><a href="#">{{footer.text4}}</a></li>
+                {%else%}
+                <li><a href="#">Testimonials</a></li>
+                {%endif%}
+
+                {%if footer.text5 %}
+                <li><a href="#">{{footer.text5}}</a></li>
+                {%else%}
+                <li><a href="#">Pricing</a></li>
+                {%endif%}
+              </ul>
+              <ul>
+                {%if footer.text3 %}
+                <li><a href="#">{{footer.text3}}</a></li>
+                {%else%}
+                <li><a href="#">About</a></li>
+                {%endif%}
+
+                {%if footer.text4 %}
+                <li><a href="#">{{footer.text4}}</a></li>
+                {%else%}
+                <li><a href="#">Testimonials</a></li>
+                {%endif%}
+
+                {%if footer.text5 %}
+                <li><a href="#">{{footer.text5}}</a></li>
+                {%else%}
+                <li><a href="#">Pricing</a></li>
+                {%endif%}
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="footer-widget">
+              {%if footer.Secondarytitle3 %}
+              <h4>{{footer.Secondarytitle3}}</h4>
+              {%else%}
+              <h4>Useful Links</h4>
+              {%endif%}
+              <ul>
+                {%if footer.linktext1 %}
+                <li><a href="#">{{footer.linktext1}}</a></li>
+                {%else%}
+                <li><a href="#">Free Apps</a></li>
+                {%endif%}
+
+                {%if footer.linktext2 %}
+                <li><a href="#">{{footer.linktext2}}</a></li>
+                {%else%}
+                <li><a href="#">App Engine</a></li>
+                {%endif%}
+
+                {%if footer.linktext3 %}
+                <li><a href="#">{{footer.linktext3}}</a></li>
+                {%else%}
+                <li><a href="#">Programming</a></li>
+                {%endif%}
+
+                {%if footer.linktext4 %}
+                <li><a href="#">{{footer.linktext4}}</a></li>
+                {%else%}
+                <li><a href="#">Development</a></li>
+                {%endif%}
+
+                {%if footer.linktext5 %}
+                <li><a href="#">{{footer.linktext5}}</a></li>
+                {%else%}
+                <li><a href="#">App News</a></li>
+                {%endif%}
+              </ul>
+              <ul>
+                {%if footer.linktext6 %}
+                <li><a href="#">{{footer.linktext6}}</a></li>
+                {%else%}
+                <li><a href="#">App Dev Team</a></li>
+                {%endif%}
+
+                {%if footer.linktext7 %}
+                <li><a href="#">{{footer.linktext7}}</a></li>
+                {%else%}
+                <li><a href="#">Digital Web</a></li>
+                {%endif%}
+
+                {%if footer.linktext8 %}
+                <li><a href="#">{{footer.linktext8}}</a></li>
+                {%else%}
+                <li><a href="#">Normal Apps</a></li>
+                {%endif%}
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <div class="footer-widget">
+              {%if footer.Secondarytitle4 %}
+              <h4>{{footer.Secondarytitle4}}</h4>
+              {%else%}
+              <h4>About Our Company</h4>
+              {%endif%}
+              <div class="logo">
+                {%if footer.Logo %}
+                <img src="{{footer.Logo.url}}" alt="">
+                {%else%}
+                <img src="{% static 'assets/images/white-logo.png' %}" alt="">
+                {%endif%}
+              </div>
+              {%if footer.ptext %}
+              <p>{{footer.ptext}}</p>
+              {%else%}
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore.</p>
+              {%endif%}
+            </div>
+          </div>
+          <div class="col-lg-12">
+            <div class="copyright-text">
+              <p>Copyright © 2022 Chain App Dev Company. All Rights Reserved.
+                <br>Design: <a href="https://templatemo.com/" target="_blank" title="css templates">TemplateMo</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </footer>
+
+
+  <!-- Scripts -->
+  <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/js/owl-carousel.js' %}"></script>
+  <script src="{% static 'assets/js/animation.js' %}"></script>
+  <script src="{% static 'assets/js/imagesloaded.js' %}"></script>
+  <script src="{% static 'assets/js/popup.js' %}"></script>
+  <script src="{% static 'assets/js/custom.js' %}"></script>
+
+  <!-- Small script to keep modal tab behaviour working (your existing popup.js likely handles this) -->
+  <script>
+    // If your popup.js already toggles .user_login / .user_register by #login_form/#register_form clicks,
+    // no need to add anything. This is a harmless fallback to show/hide.
+    (function () {
+      document.addEventListener('click', function (e) {
+        if (!e.target) return;
+        if (e.target.id === 'login_form') {
+          e.preventDefault();
+          document.querySelector('.user_login').style.display = 'block';
+          document.querySelector('.user_register').style.display = 'none';
+        }
+        if (e.target.id === 'register_form') {
+          e.preventDefault();
+          document.querySelector('.user_login').style.display = 'none';
+          document.querySelector('.user_register').style.display = 'block';
+        }
+      });
+    })();
+  </script>
+
+  {% if open_login_modal %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('modal').style.display = 'block';
+      document.querySelector('.user_login').style.display = 'block';
+      document.querySelector('.user_register').style.display = 'none';
+    });
+  </script>
+  {% endif %}
+
+  {% if open_signup_modal %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('modal').style.display = 'block';
+      document.querySelector('.user_register').style.display = 'block';
+      document.querySelector('.user_login').style.display = 'none';
+    });
+  </script>
+  {% endif %}
+
+</body>
+
+</html>
